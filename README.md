@@ -12,7 +12,11 @@ Un prompt maestro de calidad debe cerrar este ciclo:
 
 `VISIÓN → CONTRATO → CONSTRUCCIÓN → EVIDENCIA → EVALUACIÓN → PROMOCIÓN → APRENDIZAJE → nueva VISIÓN`
 
-Si solo produce una respuesta bonita, el ciclo queda abierto. Si construye algo pero no define cómo saber si funciona, también. Si mide pero no usa la evidencia para cambiar la siguiente versión, tampoco aprende.
+La nueva capa de **señalética** agrega otra traducción útil:
+
+`NECESIDAD → RUTA → PROMPT → ARTEFACTO → GATE → SIGUIENTE PROMPT`
+
+La biblioteca puede crecer sin exigir que el visitante conozca de antemano la jerga correcta.
 
 ## Qué contiene
 
@@ -21,8 +25,10 @@ Si solo produce una respuesta bonita, el ciclo queda abierto. Si construye algo 
 - **Closed-Loop Prompt Engineering**: cómo convertir una visión en un sistema que capture evidencia y promueva mejoras.
 - **Arquetipos**: patrones de producto como `Museo Vivo`, `Laboratorio de Decisiones` o `Curador Adaptativo`.
 - **Adaptadores de dominio**: arte, ciencia/datos y aspectos de la vida humana.
-- **Ejemplos**: el Nobel Data Lab como caso retrospectivo y un Museo Vivo del Arte como demostración de transferencia.
-- **Atelier web**: una interfaz estática para recorrer el sistema sin perder el rigor de la wiki.
+- **Business Prompt Engineering**: 13 prompts conectados desde Lean Startup y GTM hasta reporting, pricing, DevOps y MLOps.
+- **Señalética de rutas**: 7 entradas en lenguaje humano para quien sabe qué quiere lograr pero no qué prompt usar.
+- **Canon con procedencia**: portales, frameworks, research y libros con su tipo de señal explícito.
+- **Atelier web**: interfaz estática para recorrer rutas, biblioteca y fuentes sin perder el rigor de Markdown/Git.
 
 ## Empieza aquí
 
@@ -33,18 +39,48 @@ Si solo produce una respuesta bonita, el ciclo queda abierto. Si construye algo 
 5. [Arquetipo: Museo Vivo](wiki/04-arquetipo-museo-vivo.md)
 6. [Rúbrica de calidad](wiki/05-rubrica-calidad.md)
 7. [Decisión de despliegue / Vercel](wiki/06-decision-vercel.md)
+8. [Señalética para una biblioteca que crece](wiki/07-senaletica-negocios.md)
+9. [Canon de fuentes para negocios](wiki/08-canon-fuentes-negocios.md)
+10. [Business Prompt Engineering](wiki/09-business-prompt-engineering.md)
 
-## Prompts reutilizables
+## Ala de Business Prompt Engineering
 
-- [`prompts/master/vision-a-sistema.md`](prompts/master/vision-a-sistema.md): transforma una visión profunda en un sistema construible.
-- [`prompts/master/museo-vivo.md`](prompts/master/museo-vivo.md): arquetipo transferible de “museo que cobra vida”.
-- [`prompts/meta/sintetizar-historial.md`](prompts/meta/sintetizar-historial.md): convierte una secuencia de prompts iterativos en un único Prompt Maestro con decisiones e invariantes.
+### Descubrir y diseñar
+- `lean-idea-validation`
+- `customer-discovery`
+- `business-model-unit-economics`
 
-## Adaptadores
+### Lanzar y crecer
+- `gtm-positioning`
+- `digital-marketing-growth`
+- `sales-crm-pipeline`
 
-- [Arte](prompts/adapters/arte.md)
-- [Ciencia y datos](prompts/adapters/ciencia-data.md)
-- [Vida humana](prompts/adapters/vida-humana.md)
+### Decidir y optimizar
+- `executive-reporting`
+- `commercial-intelligence`
+- `pricing-revenue`
+
+### Entregar y operar
+- `agile-delivery`
+- `devops-delivery`
+- `mlops-lifecycle`
+
+### Escalar
+- `founder-operating-system`
+
+Cada prompt declara inputs, artefactos, guardrails, fuentes sugeridas, Definition of Done y **próximo prompt recomendado**.
+
+## Datos que alimentan el Atelier
+
+- [`data/prompt_catalog.json`](data/prompt_catalog.json): biblioteca completa.
+- [`data/business_paths.json`](data/business_paths.json): rutas/señalética.
+- [`data/business_sources.json`](data/business_sources.json): canon y procedencia.
+
+## Demostraciones
+
+- [Museo Vivo del Arte](examples/arte-museo-vivo.md)
+- [Nobel Data Lab · retrospectiva](examples/nobel-data-lab-retrospectiva.md)
+- [De una idea a un Growth OS](examples/business-growth-os.md)
 
 ## Ejecutar el Atelier
 
@@ -53,6 +89,12 @@ python -m http.server 8000
 ```
 
 Abrir `http://localhost:8000`.
+
+## Vercel
+
+El frontend sigue siendo estático. Vercel se usa como **capa de preview y publicación**, no como nueva fuente de verdad. `vercel.json` mantiene headers básicos y clean URLs.
+
+El backend queda gated a necesidades reales: historial de ejecuciones, colaboración, A/B testing, cuentas o un curador conversacional.
 
 ## Definition of Done de un Prompt Maestro
 
