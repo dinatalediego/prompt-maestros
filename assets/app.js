@@ -3,19 +3,109 @@
 const CATALOG_URL = "data/prompt_catalog.json";
 const ROUTES_URL = "data/business_paths.json";
 const SOURCES_URL = "data/business_sources.json";
-const GITHUB_BLOB = "https://github.com/dinatalediego/prompt-maestros/blob/main/";
+const RAW_BASE = "https://raw.githubusercontent.com/dinatalediego/prompt-maestros/feature/business-wayfinding-vercel/";
+const GITHUB_BLOB = "https://github.com/dinatalediego/prompt-maestros/blob/feature/business-wayfinding-vercel/";
 
-const state = { items: [], routes: [], sources: [], type: "Todos", query: "", businessTopic: "Todos", sourceKind: "Todos", sourceQuery: "", activeRoute: null };
-const els = { catalog: document.querySelector("#catalog"), filters: document.querySelector("#filters"), search: document.querySelector("#search"), reader: document.querySelector("#reader"), readerType: document.querySelector("#reader-type"), readerTitle: document.querySelector("#reader-title"), readerContent: document.querySelector("#reader-content"), readerSource: document.querySelector("#reader-source"), readerClose: document.querySelector("#reader-close"), openMaster: document.querySelector("#open-master"), routeSigns: document.querySelector("#route-signs"), routeDetail: document.querySelector("#route-detail"), businessCatalog: document.querySelector("#business-catalog"), businessTopicFilters: document.querySelector("#business-topic-filters"), businessCount: document.querySelector("#business-count"), sourceCatalog: document.querySelector("#source-catalog"), sourceFilters: document.querySelector("#source-filters"), sourceSearch: document.querySelector("#source-search") };
-function escapeHtml(value) { return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
-function inlineMarkdown(text) { return escapeHtml(text).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>'); }
-function renderMarkdown(markdown) {
-  const lines = markdown.replace(/\r/g, "").split("\n"), out = []; let list = null, code = false, codeLines = [], tableRows = [];
-  function flushList() { if (!list) return; out.push(`<${list.type}>${list.items.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</${list.type}>`); list = null; }
-  function flushTable() { if (!tableRows.length) return; const [header, separator, ...body] = tableRows; if (separator && separator.every((cell) => /^:?-{3,}:?$/.test(cell.trim()))) out.push(`<table><thead><tr>${header.map((cell) => `<th>${inlineMarkdown(cell.trim())}</th>`).join("")}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdown(cell.trim())}</td>`).join("")}</tr>`).join("")}</tbody></table>`); else tableRows.forEach((row) => out.push(`<p>${inlineMarkdown(row.join(" | "))}</p>`)); tableRows = []; }
-  for (const raw of lines) { const line = raw.trimEnd(); if (line.startsWith("```")) { flushList(); flushTable(); if (code) { out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`); codeLines = []; } code = !code; continue; } if (code) { codeLines.push(raw); continue; } if (/^\|.*\|$/.test(line.trim())) { flushList(); tableRows.push(line.trim().slice(1, -1).split("|")); continue; } flushTable(); if (!line.trim()) { flushList(); continue; } const heading = line.match(/^(#{1,3})\s+(.+)$/); if (heading) { flushList(); const level = heading[1].length; out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`); continue; } if (line.startsWith("> ")) { flushList(); out.push(`<blockquote>${inlineMarkdown(line.slice(2))}</blockquote>`); continue; } const unordered = line.match(/^[-*]\s+(.+)$/), ordered = line.match(/^\d+\.\s+(.+)$/); if (unordered || ordered) { const type = ordered ? "ol" : "ul", item = (ordered || unordered)[1]; if (!list || list.type !== type) flushList(); if (!list) list = { type, items: [] }; list.items.push(item); continue; } flushList(); out.push(`<p>${inlineMarkdown(line)}</p>`); }
-  flushList(); flushTable(); if (code && codeLines.length) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`); return out.join("\n");
+const state = {
+  items: [],
+  routes: [],
+  sources: [],
+  type: "Todos",
+  query: "",
+  businessTopic: "Todos",
+  sourceKind: "Todos",
+  sourceQuery: "",
+  activeRoute: null,
+};
+
+const els = {
+  catalog: document.querySelector("#catalog"),
+  filters: document.querySelector("#filters"),
+  search: document.querySelector("#search"),
+  reader: document.querySelector("#reader"),
+  readerType: document.querySelector("#reader-type"),
+  readerTitle: document.querySelector("#reader-title"),
+  readerContent: document.querySelector("#reader-content"),
+  readerSource: document.querySelector("#reader-source"),
+  readerClose: document.querySelector("#reader-close"),
+  openMaster: document.querySelector("#open-master"),
+  routeSigns: document.querySelector("#route-signs"),
+  routeDetail: document.querySelector("#route-detail"),
+  businessCatalog: document.querySelector("#business-catalog"),
+  businessTopicFilters: document.querySelector("#business-topic-filters"),
+  businessCount: document.querySelector("#business-count"),
+  sourceCatalog: document.querySelector("#source-catalog"),
+  sourceFilters: document.querySelector("#source-filters"),
+  sourceSearch: document.querySelector("#source-search"),
+};
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 }
+
+function inlineMarkdown(text) {
+  return escapeHtml(text)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+}
+
+function renderMarkdown(markdown) {
+  const lines = markdown.replace(/\r/g, "").split("\n");
+  const out = [];
+  let list = null;
+  let code = false;
+  let codeLines = [];
+  let tableRows = [];
+
+  function flushList() {
+    if (!list) return;
+    out.push(`<${list.type}>${list.items.map((item) => `<li>${inlineMarkdown(item)}</li>`).join("")}</${list.type}>`);
+    list = null;
+  }
+
+  function flushTable() {
+    if (!tableRows.length) return;
+    const [header, separator, ...body] = tableRows;
+    if (separator && separator.every((cell) => /^:?-{3,}:?$/.test(cell.trim()))) {
+      out.push(`<table><thead><tr>${header.map((cell) => `<th>${inlineMarkdown(cell.trim())}</th>`).join("")}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((cell) => `<td>${inlineMarkdown(cell.trim())}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+    } else {
+      tableRows.forEach((row) => out.push(`<p>${inlineMarkdown(row.join(" | "))}</p>`));
+    }
+    tableRows = [];
+  }
+
+  for (const raw of lines) {
+    const line = raw.trimEnd();
+    if (line.startsWith("```")) {
+      flushList(); flushTable();
+      if (code) { out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`); codeLines = []; }
+      code = !code; continue;
+    }
+    if (code) { codeLines.push(raw); continue; }
+    if (/^\|.*\|$/.test(line.trim())) { flushList(); tableRows.push(line.trim().slice(1, -1).split("|")); continue; }
+    flushTable();
+    if (!line.trim()) { flushList(); continue; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) { flushList(); const level = heading[1].length; out.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`); continue; }
+    if (line.startsWith("> ")) { flushList(); out.push(`<blockquote>${inlineMarkdown(line.slice(2))}</blockquote>`); continue; }
+    const unordered = line.match(/^[-*]\s+(.+)$/), ordered = line.match(/^\d+\.\s+(.+)$/);
+    if (unordered || ordered) {
+      const type = ordered ? "ol" : "ul", item = (ordered || unordered)[1];
+      if (!list || list.type !== type) flushList(); if (!list) list = { type, items: [] }; list.items.push(item); continue;
+    }
+    flushList(); out.push(`<p>${inlineMarkdown(line)}</p>`);
+  }
+  flushList(); flushTable(); if (code && codeLines.length) out.push(`<pre><code>${escapeHtml(codeLines.join("\n"))}</code></pre>`);
+  return out.join("\n");
+}
+
 function promptById(id) { return state.items.find((item) => item.id === id); }
 function types() { return ["Todos", ...Array.from(new Set(state.items.map((item) => item.type)))]; }
 function buttonFilter(label, active, onClick) { const button = document.createElement("button"); button.type = "button"; button.className = `filter${active ? " active" : ""}`; button.textContent = label; button.addEventListener("click", onClick); return button; }
@@ -32,7 +122,11 @@ function renderSourceFilters() { els.sourceFilters.replaceChildren(...sourceKind
 function visibleSources() { const q = state.sourceQuery.trim().toLowerCase(); return state.sources.filter((source) => { const kindOk = state.sourceKind === "Todos" || source.kind === state.sourceKind; const haystack = `${source.title} ${source.publisher} ${source.topic} ${source.signal} ${source.why}`.toLowerCase(); return kindOk && (!q || haystack.includes(q)); }); }
 function renderSources() { const items = visibleSources(); if (!items.length) { els.sourceCatalog.innerHTML = '<article class="source-card"><span class="source-kind">Sin resultados</span><h3>Prueba otra fuente o tópico.</h3></article>'; return; } els.sourceCatalog.replaceChildren(...items.map((source) => { const card = document.createElement("article"); card.className = "source-card"; card.innerHTML = `<header><span class="source-kind">${escapeHtml(source.kind)}</span><span class="source-topic">${escapeHtml(source.topic)}</span></header><h3>${escapeHtml(source.title)}</h3><span class="publisher">${escapeHtml(source.publisher)}</span><p>${escapeHtml(source.why)}</p><div class="source-signal">Señal de procedencia · ${escapeHtml(source.signal)}</div><a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">Abrir fuente original ↗</a>`; return card; })); }
 function metadataForPath(path) { return state.items.find((item) => item.path === path) || { type: "Documento", title: path.split("/").pop() }; }
-async function openDocument(path, meta = metadataForPath(path)) { const allowed = new Set(state.items.map((item) => item.path).concat(["wiki/05-rubrica-calidad.md", "wiki/07-senaletica-negocios.md", "wiki/08-canon-fuentes-negocios.md", "wiki/09-business-prompt-engineering.md", "prompts/master/vision-a-sistema.md", "examples/arte-museo-vivo.md", "examples/business-growth-os.md"])); if (!allowed.has(path)) return; els.readerType.textContent = meta.type || "Documento"; els.readerTitle.textContent = meta.title || path; els.readerContent.innerHTML = "<p>Cargando documento…</p>"; els.readerSource.href = `${GITHUB_BLOB}${path}`; if (!els.reader.open) els.reader.showModal(); try { const response = await fetch(path); if (!response.ok) throw new Error(`HTTP ${response.status}`); els.readerContent.innerHTML = renderMarkdown(await response.text()); } catch (error) { els.readerContent.innerHTML = `<h2>No se pudo abrir el documento</h2><p>${escapeHtml(error.message || error)}</p>`; } }
+async function openDocument(path, meta = metadataForPath(path)) {
+  const allowed = new Set(state.items.map((item) => item.path).concat(["wiki/05-rubrica-calidad.md", "wiki/07-senaletica-negocios.md", "wiki/08-canon-fuentes-negocios.md", "wiki/09-business-prompt-engineering.md", "prompts/master/vision-a-sistema.md", "examples/arte-museo-vivo.md", "examples/business-growth-os.md"])); if (!allowed.has(path)) return;
+  els.readerType.textContent = meta.type || "Documento"; els.readerTitle.textContent = meta.title || path; els.readerContent.innerHTML = "<p>Cargando documento…</p>"; els.readerSource.href = `${GITHUB_BLOB}${path}`; if (!els.reader.open) els.reader.showModal();
+  try { const response = await fetch(`${RAW_BASE}${path}`); if (!response.ok) throw new Error(`HTTP ${response.status}`); els.readerContent.innerHTML = renderMarkdown(await response.text()); } catch (error) { els.readerContent.innerHTML = `<h2>No se pudo abrir el documento</h2><p>${escapeHtml(error.message || error)}</p>`; }
+}
 async function init() { try { const [catalogResponse, routesResponse, sourcesResponse] = await Promise.all([fetch(CATALOG_URL), fetch(ROUTES_URL), fetch(SOURCES_URL)]); for (const response of [catalogResponse, routesResponse, sourcesResponse]) if (!response.ok) throw new Error(`HTTP ${response.status}`); state.items = await catalogResponse.json(); state.routes = await routesResponse.json(); state.sources = await sourcesResponse.json(); renderFilters(); renderCatalog(); renderBusinessFilters(); renderBusinessCatalog(); renderRoutes(); renderSourceFilters(); renderSources(); } catch (error) { console.error("No se pudo cargar el Atelier", error); els.catalog.innerHTML = `<article class="catalog-card"><small>Error</small><h3>Atelier no disponible</h3><p>Sirve el repositorio por HTTP. ${escapeHtml(error.message || error)}</p></article>`; } }
 els.search.addEventListener("input", (event) => { state.query = event.target.value; renderCatalog(); });
 els.sourceSearch.addEventListener("input", (event) => { state.sourceQuery = event.target.value; renderSources(); });
