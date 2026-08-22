@@ -1,0 +1,66 @@
+[
+  {
+    "id": "vision-a-sistema",
+    "type": "Prompt Maestro",
+    "title": "De visión profunda a sistema vivo",
+    "question": "¿Cómo hacer que una visión sobreviva a la implementación y aprenda de sus consecuencias?",
+    "path": "prompts/master/vision-a-sistema.md",
+    "tags": ["visión", "arquitectura", "closed-loop"]
+  },
+  {
+    "id": "museo-vivo",
+    "type": "Arquetipo",
+    "title": "Museo Vivo",
+    "question": "¿Cómo convertir mirar en experimentar y experimentar en conectar?",
+    "path": "prompts/master/museo-vivo.md",
+    "tags": ["frontend", "experiencia", "interactividad"]
+  },
+  {
+    "id": "sintetizar",
+    "type": "Meta Prompt",
+    "title": "Sintetizar historial",
+    "question": "¿Qué decisiones valiosas deben sobrevivir cuando dejamos atrás la conversación original?",
+    "path": "prompts/meta/sintetizar-historial.md",
+    "tags": ["síntesis", "invariantes", "aprendizaje"]
+  },
+  {
+    "id": "arte",
+    "type": "Adaptador",
+    "title": "Arte",
+    "question": "¿Cómo mirar una obra con datos sin confundir sus huellas con su significado completo?",
+    "path": "prompts/adapters/arte.md",
+    "tags": ["arte", "percepción", "interpretación"]
+  },
+  {
+    "id": "ciencia-data",
+    "type": "Adaptador",
+    "title": "Ciencia & Data",
+    "question": "¿Cómo conectar modelos con evidencia, baseline, promoción y decisión?",
+    "path": "prompts/adapters/ciencia-data.md",
+    "tags": ["data", "modelos", "evidencia"]
+  },
+  {
+    "id": "vida-humana",
+    "type": "Adaptador",
+    "title": "Vida humana",
+    "question": "¿Cómo usar señales de la vida sin convertir a la persona en un score?",
+    "path": "prompts/adapters/vida-humana.md",
+    "tags": ["vida", "contexto", "privacidad"]
+  },
+  {
+    "id": "arte-demo",
+    "type": "Demostración",
+    "title": "Museo Vivo del Arte",
+    "question": "¿Puede el mismo arquetipo producir una experiencia distinta sin perder su alma?",
+    "path": "examples/arte-museo-vivo.md",
+    "tags": ["arte", "demo", "transferencia"]
+  },
+  {
+    "id": "nobel-retro",
+    "type": "Retrospectiva",
+    "title": "Nobel Data Lab",
+    "question": "¿Qué giros convirtieron una wiki en laboratorio, museo y curador adaptativo?",
+    "path": "examples/nobel-data-lab-retrospectiva.md",
+    "tags": ["nobel", "retrospectiva", "decisiones"]
+  }
+]
