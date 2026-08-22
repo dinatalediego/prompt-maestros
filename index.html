@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Prompt Maestros: un atelier para convertir visiones profundas en sistemas ejecutables que cierran ciclos de aprendizaje." />
+  <meta name="theme-color" content="#0a0d12" />
+  <title>Prompt Maestros · Atelier de Visiones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Ir al contenido</a>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Prompt Maestros, inicio">
+      <span class="brand-symbol">◇</span>
+      <span><strong>Prompt Maestros</strong><small>Atelier de visiones</small></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#metodo">Método</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#ciclo">Ciclo</a>
+    </nav>
+    <a class="repo-link" href="https://github.com/dinatalediego/prompt-maestros" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Ingeniería de visión · humano ↔ data</p>
+        <h1>Un gran prompt no ordena.<br /><em>Conserva una visión mientras la vuelve real.</em></h1>
+        <p class="lede">Aquí los prompts se diseñan como sistemas: visión, contrato, mecanismo, evidencia y aprendizaje. La unidad de trabajo no es la respuesta. Es el <strong>ciclo cerrado</strong>.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#biblioteca">Abrir la biblioteca</a>
+          <button class="text-button" id="open-master" type="button">Leer el Prompt Maestro central →</button>
+        </div>
+      </div>
+      <aside class="thesis-card" aria-label="Tesis del repositorio">
+        <p class="card-index">TESIS / 01</p>
+        <blockquote>“¿Qué es humano sino experiencia que deja huellas? ¿Y qué es un dato sino una huella interpretada bajo un marco?”</blockquote>
+        <p>Los datos permiten aprender. El rigor empieza al recordar que ninguna representación agota la vida que representa.</p>
+      </aside>
+    </section>
+
+    <section class="method" id="metodo" aria-labelledby="method-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Gramática</p><h2 id="method-title">Abstraer sin vaciar.</h2></div>
+        <p>El sistema separa lo que debe sobrevivir —invariantes— de lo que cambia por dominio —adaptadores— y de lo que solo pertenece a una implementación.</p>
+      </div>
+      <div class="principle-grid">
+        <article><span>01</span><h3>Visión</h3><p>¿Qué transformación humana o decisional buscamos?</p></article>
+        <article><span>02</span><h3>Contrato</h3><p>¿Qué tensiones, límites e invariantes deben sobrevivir?</p></article>
+        <article><span>03</span><h3>Mecanismo</h3><p>¿Qué cambia en el mundo o en la experiencia del usuario?</p></article>
+        <article><span>04</span><h3>Evidencia</h3><p>¿Cómo sabremos que funcionó o que estábamos equivocados?</p></article>
+      </div>
+    </section>
+
+    <section class="cycle-section" id="ciclo" aria-labelledby="cycle-title">
+      <div class="section-heading inverse">
+        <div><p class="eyebrow">Closed-Loop Prompt Engineering</p><h2 id="cycle-title">El prompt termina cuando empieza a aprender.</h2></div>
+        <p>Cada etapa debe dejar una huella utilizable por la siguiente. La promoción de una versión nueva exige evidencia, no entusiasmo.</p>
+      </div>
+      <div class="cycle" aria-label="Ciclo cerrado de Prompt Engineering">
+        <div class="cycle-step"><b>01</b><strong>Visión</strong><small>transformación</small></div>
+        <i>→</i>
+        <div class="cycle-step"><b>02</b><strong>Contrato</strong><small>invariantes</small></div>
+        <i>→</i>
+        <div class="cycle-step"><b>03</b><strong>Construcción</strong><small>artefactos</small></div>
+        <i>→</i>
+        <div class="cycle-step"><b>04</b><strong>Evidencia</strong><small>señales</small></div>
+        <i>→</i>
+        <div class="cycle-step"><b>05</b><strong>Evaluación</strong><small>rúbrica</small></div>
+        <i>→</i>
+        <div class="cycle-step"><b>06</b><strong>Promoción</strong><small>champion/challenger</small></div>
+        <i>↺</i>
+      </div>
+    </section>
+
+    <section class="library" id="biblioteca" aria-labelledby="library-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Biblioteca viva</p><h2 id="library-title">Prompts, arquetipos y adaptadores.</h2></div>
+        <p>No son recetas independientes: cada pieza ocupa un lugar en el sistema y puede abrirse aquí mismo.</p>
+      </div>
+      <div class="toolbar">
+        <label>Buscar <input id="search" type="search" placeholder="visión, arte, evidencia…" /></label>
+        <div id="filters" class="filters" aria-label="Filtros de biblioteca"></div>
+      </div>
+      <div id="catalog" class="catalog-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="transfer-section">
+      <div class="transfer-card">
+        <p class="eyebrow">Demostración de transferencia</p>
+        <h2>Nobel → Arte no significa cambiar sustantivos.</h2>
+        <p>La transferencia válida conserva la arquitectura profunda: <strong>entidad → sala → mecanismo → conexión → evidencia</strong>, mientras cambia aquello que pertenece al dominio.</p>
+        <button class="primary small" type="button" data-open-doc="examples/arte-museo-vivo.md">Abrir Museo Vivo del Arte</button>
+      </div>
+      <div class="transfer-card secondary">
+        <p class="eyebrow">Regla de promoción</p>
+        <h2>Un challenger debe declarar qué hipótesis cambia.</h2>
+        <p>“Me gusta más” no es un promotion gate. Cada evolución del prompt debe dejar una comparación y una razón rastreable.</p>
+        <button class="text-button" type="button" data-open-doc="wiki/05-rubrica-calidad.md">Ver la rúbrica →</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="reader" class="reader">
+    <div class="reader-shell">
+      <header>
+        <div><p class="eyebrow" id="reader-type">Documento</p><h2 id="reader-title">Prompt Maestro</h2></div>
+        <button id="reader-close" type="button" aria-label="Cerrar documento">×</button>
+      </header>
+      <article id="reader-content" class="markdown-body"></article>
+      <footer><a id="reader-source" href="#" target="_blank" rel="noreferrer">Abrir archivo en GitHub ↗</a></footer>
+    </div>
+  </dialog>
+
+  <footer class="page-footer">
+    <p><strong>Prompt Maestros</strong> · visión → sistema → evidencia → aprendizaje</p>
+    <p>Markdown/Git es la fuente de verdad. Esta web es una vista explorable del conocimiento.</p>
+  </footer>
+
+  <noscript><div class="noscript">Activa JavaScript para explorar la biblioteca interactiva. La wiki sigue disponible directamente en GitHub.</div></noscript>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

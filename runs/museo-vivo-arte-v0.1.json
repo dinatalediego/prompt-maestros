@@ -1,0 +1,48 @@
+{
+  "prompt_id": "museo-vivo",
+  "prompt_version": "0.1.0",
+  "domain_adapter": "arte",
+  "started_at": "2026-08-21T21:00:00-05:00",
+  "input_vision": "Transformar el patrón Museo Vivo del Nobel Data Lab en una arquitectura reusable para arte sin copiar su contenido científico.",
+  "hypothesis": "Separar invariantes del arquetipo y variables del dominio producirá una adaptación más fiel y menos genérica.",
+  "invariants": [
+    "cada entidad importante puede abrir una sala propia",
+    "la interacción debe enseñar algo y no ser solo decoración",
+    "las conexiones atraviesan categorías",
+    "el sistema distingue interpretación de hecho",
+    "la experiencia debe dejar evidencia para la próxima iteración"
+  ],
+  "artifacts": [
+    "prompts/master/museo-vivo.md",
+    "prompts/adapters/arte.md",
+    "examples/arte-museo-vivo.md"
+  ],
+  "evidence": [
+    {
+      "signal": "transferencia sin copiar contenido Nobel",
+      "result": "las salas signature usan mirada, luz, gesto y perspectiva en lugar de mecanismos de data science",
+      "source": "examples/arte-museo-vivo.md"
+    },
+    {
+      "signal": "cierre de ciclo explícito",
+      "result": "el MVP define evidencia de uso y próxima hipótesis",
+      "source": "wiki/03-cerrar-ciclos.md"
+    }
+  ],
+  "rubric": {
+    "vision_fidelity": 4,
+    "executability": 3,
+    "epistemic_discipline": 4,
+    "observability": 3,
+    "loop_closure": 3,
+    "transferability": 4
+  },
+  "promotion": {
+    "decision": "hold",
+    "reason": "La arquitectura queda lista para usar, pero todavía falta evidencia de visitantes reales comparando champion vs. challenger."
+  },
+  "unexpected_findings": [
+    "El patrón Museo Vivo es más transferible cuando se define por verbos de interacción y no por componentes visuales."
+  ],
+  "next_hypothesis": "Añadir una pregunta de tensión esencial al inicio del prompt mejorará la originalidad de adaptaciones futuras sin perder ejecutabilidad."
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/dinatalediego/prompt-maestros/schemas/prompt-run.schema.json",
+  "title": "Prompt Maestro Run",
+  "description": "Contrato mínimo para cerrar el ciclo de una ejecución de Prompt Maestro.",
+  "type": "object",
+  "required": [
+    "prompt_id",
+    "prompt_version",
+    "started_at",
+    "input_vision",
+    "artifacts",
+    "evidence",
+    "rubric",
+    "promotion",
+    "next_hypothesis"
+  ],
+  "properties": {
+    "prompt_id": { "type": "string", "minLength": 1 },
+    "prompt_version": { "type": "string", "minLength": 1 },
+    "domain_adapter": { "type": ["string", "null"] },
+    "started_at": { "type": "string", "format": "date-time" },
+    "input_vision": { "type": "string", "minLength": 1 },
+    "hypothesis": { "type": ["string", "null"] },
+    "invariants": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["signal", "result"],
+        "properties": {
+          "signal": { "type": "string" },
+          "result": { "type": "string" },
+          "source": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "required": ["vision_fidelity", "executability", "epistemic_discipline", "observability", "loop_closure", "transferability"],
+      "properties": {
+        "vision_fidelity": { "$ref": "#/$defs/score" },
+        "executability": { "$ref": "#/$defs/score" },
+        "epistemic_discipline": { "$ref": "#/$defs/score" },
+        "observability": { "$ref": "#/$defs/score" },
+        "loop_closure": { "$ref": "#/$defs/score" },
+        "transferability": { "$ref": "#/$defs/score" }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "required": ["decision", "reason"],
+      "properties": {
+        "decision": { "enum": ["promote", "reject", "hold"] },
+        "reason": { "type": "string" }
+      }
+    },
+    "unexpected_findings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "next_hypothesis": { "type": "string", "minLength": 1 }
+  },
+  "$defs": {
+    "score": { "type": "integer", "minimum": 0, "maximum": 4 }
+  }
+}
