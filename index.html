@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Prompt Maestros: un atelier para convertir visiones profundas en sistemas ejecutables que cierran ciclos de aprendizaje." />
+  <meta name="description" content="Prompt Maestros: atelier de visiones, señalética de prompts y Business Prompt Engineering con rutas desde Lean Startup hasta DevOps y MLOps." />
   <meta name="theme-color" content="#0a0d12" />
   <title>Prompt Maestros · Atelier de Visiones</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,8 +22,10 @@
       <span><strong>Prompt Maestros</strong><small>Atelier de visiones</small></span>
     </a>
     <nav aria-label="Navegación principal">
-      <a href="#metodo">Método</a>
+      <a href="#senaletica">Señalética</a>
+      <a href="#negocios">Negocios</a>
       <a href="#biblioteca">Biblioteca</a>
+      <a href="#fuentes">Fuentes</a>
       <a href="#ciclo">Ciclo</a>
     </nav>
     <a class="repo-link" href="https://github.com/dinatalediego/prompt-maestros" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -34,17 +36,59 @@
       <div class="hero-copy">
         <p class="eyebrow">Ingeniería de visión · humano ↔ data</p>
         <h1>Un gran prompt no ordena.<br /><em>Conserva una visión mientras la vuelve real.</em></h1>
-        <p class="lede">Aquí los prompts se diseñan como sistemas: visión, contrato, mecanismo, evidencia y aprendizaje. La unidad de trabajo no es la respuesta. Es el <strong>ciclo cerrado</strong>.</p>
+        <p class="lede">Ahora el Atelier también funciona como <strong>mapa</strong>: si sabes qué quieres lograr pero no qué prompt usar, la señalética te propone una ruta, el entregable esperado y el siguiente ciclo.</p>
         <div class="hero-actions">
-          <a class="primary" href="#biblioteca">Abrir la biblioteca</a>
+          <a class="primary" href="#senaletica">Decir qué quiero lograr</a>
+          <a class="secondary-link" href="#negocios">Entrar al ala de Negocios →</a>
           <button class="text-button" id="open-master" type="button">Leer el Prompt Maestro central →</button>
         </div>
       </div>
       <aside class="thesis-card" aria-label="Tesis del repositorio">
-        <p class="card-index">TESIS / 01</p>
-        <blockquote>“¿Qué es humano sino experiencia que deja huellas? ¿Y qué es un dato sino una huella interpretada bajo un marco?”</blockquote>
-        <p>Los datos permiten aprender. El rigor empieza al recordar que ninguna representación agota la vida que representa.</p>
+        <p class="card-index">TESIS / 02</p>
+        <blockquote>“La señalética no decide por ti. Reduce la fricción de llegar a la pregunta correcta.”</blockquote>
+        <p>La biblioteca crece, pero el visitante no debe cargar con su complejidad. Las rutas traducen intención → prompt → artefacto → evidencia → siguiente prompt.</p>
       </aside>
+    </section>
+
+    <section class="signage-section" id="senaletica" aria-labelledby="signage-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Señalética · empieza por necesidad</p>
+          <h2 id="signage-title">¿Qué necesitas lograr hoy?</h2>
+        </div>
+        <p>No necesitas conocer Lean, RevOps, DORA o MLOps para comenzar. Elige la situación más cercana y el Atelier te muestra un recorrido recomendado.</p>
+      </div>
+      <div id="route-signs" class="route-signs" aria-live="polite"></div>
+      <article id="route-detail" class="route-detail" aria-live="polite">
+        <div class="route-detail-empty">
+          <p class="eyebrow">Mapa de ruta</p>
+          <h3>Elige una señal.</h3>
+          <p>Verás los prompts en orden, qué debería producir cada uno y el gate antes de avanzar.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="business-wing" id="negocios" aria-labelledby="business-title">
+      <div class="section-heading inverse">
+        <div>
+          <p class="eyebrow">Business Prompt Engineering</p>
+          <h2 id="business-title">Del primer cliente al sistema operativo del negocio.</h2>
+        </div>
+        <p>Un ala abundante pero navegable: emprendimiento, GTM, growth, CRM, inteligencia comercial, pricing, Agile, DevOps y MLOps conectados por decisiones y evidencia.</p>
+      </div>
+      <div class="business-map" aria-label="Mapa de áreas de negocio">
+        <article><span>01</span><strong>Descubrir</strong><small>problema · cliente · MVP</small></article><i>→</i>
+        <article><span>02</span><strong>Diseñar</strong><small>modelo · economics · GTM</small></article><i>→</i>
+        <article><span>03</span><strong>Crecer</strong><small>marketing · ventas · CRM</small></article><i>→</i>
+        <article><span>04</span><strong>Decidir</strong><small>reporting · BI · pricing</small></article><i>→</i>
+        <article><span>05</span><strong>Entregar</strong><small>Agile · DevOps</small></article><i>→</i>
+        <article><span>06</span><strong>Operar</strong><small>MLOps · cadencia · escala</small></article>
+      </div>
+      <div class="business-toolbar">
+        <div id="business-topic-filters" class="filters" aria-label="Filtrar prompts de negocio por tópico"></div>
+        <p><span id="business-count">0</span> prompts de negocio visibles</p>
+      </div>
+      <div id="business-catalog" class="business-catalog" aria-live="polite"></div>
     </section>
 
     <section class="method" id="metodo" aria-labelledby="method-title">
@@ -63,48 +107,55 @@
     <section class="cycle-section" id="ciclo" aria-labelledby="cycle-title">
       <div class="section-heading inverse">
         <div><p class="eyebrow">Closed-Loop Prompt Engineering</p><h2 id="cycle-title">El prompt termina cuando empieza a aprender.</h2></div>
-        <p>Cada etapa debe dejar una huella utilizable por la siguiente. La promoción de una versión nueva exige evidencia, no entusiasmo.</p>
+        <p>Cada etapa deja una huella utilizable por la siguiente. En negocios, el siguiente prompt no se elige por moda: se desbloquea cuando el gate anterior tiene evidencia suficiente.</p>
       </div>
       <div class="cycle" aria-label="Ciclo cerrado de Prompt Engineering">
-        <div class="cycle-step"><b>01</b><strong>Visión</strong><small>transformación</small></div>
-        <i>→</i>
-        <div class="cycle-step"><b>02</b><strong>Contrato</strong><small>invariantes</small></div>
-        <i>→</i>
-        <div class="cycle-step"><b>03</b><strong>Construcción</strong><small>artefactos</small></div>
-        <i>→</i>
-        <div class="cycle-step"><b>04</b><strong>Evidencia</strong><small>señales</small></div>
-        <i>→</i>
-        <div class="cycle-step"><b>05</b><strong>Evaluación</strong><small>rúbrica</small></div>
-        <i>→</i>
-        <div class="cycle-step"><b>06</b><strong>Promoción</strong><small>champion/challenger</small></div>
-        <i>↺</i>
+        <div class="cycle-step"><b>01</b><strong>Visión</strong><small>transformación</small></div><i>→</i>
+        <div class="cycle-step"><b>02</b><strong>Contrato</strong><small>invariantes</small></div><i>→</i>
+        <div class="cycle-step"><b>03</b><strong>Construcción</strong><small>artefactos</small></div><i>→</i>
+        <div class="cycle-step"><b>04</b><strong>Evidencia</strong><small>señales</small></div><i>→</i>
+        <div class="cycle-step"><b>05</b><strong>Evaluación</strong><small>rúbrica</small></div><i>→</i>
+        <div class="cycle-step"><b>06</b><strong>Promoción</strong><small>champion/challenger</small></div><i>↺</i>
       </div>
     </section>
 
     <section class="library" id="biblioteca" aria-labelledby="library-title">
       <div class="section-heading">
         <div><p class="eyebrow">Biblioteca viva</p><h2 id="library-title">Prompts, arquetipos y adaptadores.</h2></div>
-        <p>No son recetas independientes: cada pieza ocupa un lugar en el sistema y puede abrirse aquí mismo.</p>
+        <p>La señalética orienta; la biblioteca permite explorar. Todos los prompts de negocio también viven aquí y siguen siendo Markdown versionable.</p>
       </div>
       <div class="toolbar">
-        <label>Buscar <input id="search" type="search" placeholder="visión, arte, evidencia…" /></label>
+        <label>Buscar <input id="search" type="search" placeholder="marketing, startup, MLOps, pricing…" /></label>
         <div id="filters" class="filters" aria-label="Filtros de biblioteca"></div>
       </div>
       <div id="catalog" class="catalog-grid" aria-live="polite"></div>
     </section>
 
+    <section class="sources-section" id="fuentes" aria-labelledby="sources-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Canon con procedencia</p><h2 id="sources-title">Portales, frameworks, investigación y libros.</h2></div>
+        <p>No existe “la lista definitiva”. Cada fuente muestra su tipo de señal para distinguir documentación oficial, research, comunidad, portal profesional y libro.</p>
+      </div>
+      <div class="source-toolbar">
+        <label>Buscar fuente <input id="source-search" type="search" placeholder="Lean Startup, DORA, HBR, MLOps…" /></label>
+        <div id="source-filters" class="filters" aria-label="Filtrar fuentes"></div>
+      </div>
+      <div id="source-catalog" class="source-grid" aria-live="polite"></div>
+      <p class="source-note">Regla de curaduría: un libro puede ser un clásico o bestseller y aun así no ser evidencia causal. Se usa para estructurar pensamiento; research y datos validan afirmaciones empíricas.</p>
+    </section>
+
     <section class="transfer-section">
       <div class="transfer-card">
-        <p class="eyebrow">Demostración de transferencia</p>
-        <h2>Nobel → Arte no significa cambiar sustantivos.</h2>
-        <p>La transferencia válida conserva la arquitectura profunda: <strong>entidad → sala → mecanismo → conexión → evidencia</strong>, mientras cambia aquello que pertenece al dominio.</p>
-        <button class="primary small" type="button" data-open-doc="examples/arte-museo-vivo.md">Abrir Museo Vivo del Arte</button>
+        <p class="eyebrow">Demostración de negocio</p>
+        <h2>Idea → Growth OS no significa “hazme un plan de marketing”.</h2>
+        <p>La ruta correcta preserva aprendizaje: problema → cliente → economics → GTM → adquisición → CRM → reporting → decisión.</p>
+        <button class="primary small" type="button" data-open-doc="examples/business-growth-os.md">Abrir el ejemplo completo</button>
       </div>
       <div class="transfer-card secondary">
-        <p class="eyebrow">Regla de promoción</p>
-        <h2>Un challenger debe declarar qué hipótesis cambia.</h2>
-        <p>“Me gusta más” no es un promotion gate. Cada evolución del prompt debe dejar una comparación y una razón rastreable.</p>
-        <button class="text-button" type="button" data-open-doc="wiki/05-rubrica-calidad.md">Ver la rúbrica →</button>
+        <p class="eyebrow">Mapa para ampliar el canon</p>
+        <h2>Las fuentes también tienen una arquitectura.</h2>
+        <p>Framework oficial para reglas; research para evidencia; comunidad para práctica; libros para modelos mentales; portales para contexto actual.</p>
+        <button class="text-button" type="button" data-open-doc="wiki/08-canon-fuentes-negocios.md">Ver criterios de fuentes →</button>
       </div>
     </section>
   </main>
@@ -122,10 +173,9 @@
 
   <footer class="page-footer">
     <p><strong>Prompt Maestros</strong> · visión → sistema → evidencia → aprendizaje</p>
-    <p>Markdown/Git es la fuente de verdad. Esta web es una vista explorable del conocimiento.</p>
+    <p>Git/Markdown es la fuente de verdad. Vercel publica el Atelier; no reemplaza el conocimiento versionado.</p>
   </footer>
-
-  <noscript><div class="noscript">Activa JavaScript para explorar la biblioteca interactiva. La wiki sigue disponible directamente en GitHub.</div></noscript>
+  <noscript><div class="noscript">Activa JavaScript para explorar rutas y fuentes. Los Markdown siguen disponibles en GitHub.</div></noscript>
   <script src="assets/app.js" defer></script>
 </body>
 </html>
